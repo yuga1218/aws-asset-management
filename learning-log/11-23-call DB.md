@@ -37,8 +37,7 @@ webサイトのlocalStorageに保存されているデータに基づいて画�
 - document.createElement("option")：プルダウンの選択肢を1つずつ作成する
 - select.value = originalData[2]：編集ボタンを押した時に現在の[2：利用者]を初期選択状態にする
 
-【3】
-- <select id="sortSelect">以下：プルダウンを作成、中身を決める
+【3】<select id="sortSelect">以下：プルダウンを作成、中身を決める
 - addEventLisener("change"：変更を検知したときに動作
 - tbody.querySelectAll("tr")：備品一覧にあるすべての行（tr）を取得（※この時点では通常の配列ではなく、NodeListという形式）
 - Array.from()：↑を配列に変換
