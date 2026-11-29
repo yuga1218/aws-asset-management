@@ -1,6 +1,5 @@
 // <style>を以下に変更
 
-
 /* ページ全体 */
 body {
     font-family: Arial, sans-serif;
@@ -94,4 +93,50 @@ th {
 .status-unused {
     color: #7f8c8d;
 }
+
+----------------------------------------------------------------
+// 【解説】
+1. background: rgba(255, 255, 255, 0.65);
+- 通常のrgb()と違い、4つ目の数値で透明度の指定が可能になります
+- 0が完全透明、1が完全不透明
+
+2. backdrop-filter: blur(16px);
+- 要素の背後にあるコンテンツをぼかします
+
+3. background: linear-gradient(135deg, #eef4ff, #f8faff);
+- 背景を単色ではなく、2色のグラデーションにしています
+
+----------------------------------------------------------------
+
+// .cardを以下に変更
+
+    .card {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.55);
+        padding: 24px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 10px 30px rgba(40, 60, 90, 0.08);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        transition: all 0.3s ease;
+    }
+
+    /* マウスを乗せたとき */
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 40px rgba(40, 60, 90, 0.14);
+    }
+
+----------------------------------------------------------------
+
+// 【解説】
+1. backdrop-filter：背後をぼかす
+2. rgba()         ：色と透明度を指定する
+3. ::before	      ：要素の前に装飾を追加する
+4. transition     ：変化を滑らかにする
+5. transform      ：要素の位置や形を変える
+6.box-shadow      ：影を付ける
 
