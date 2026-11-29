@@ -1,2 +1,44 @@
+// <body>を以下に変更
 ----------------------------------------------------------------
 
+    /* ページ全体 */
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #edf3ff;
+        background-image:
+            radial-gradient(
+                circle at 15% 20%,
+                rgba(125, 180, 255, 0.35),
+                transparent 35%
+            ),
+            radial-gradient(
+                circle at 85% 30%,
+                rgba(190, 160, 255, 0.30),
+                transparent 35%
+            ),
+            radial-gradient(
+                circle at 50% 90%,
+                rgba(120, 220, 220, 0.25),
+                transparent 40%
+            );
+        background-attachment: fixed;
+        color: #263449;
+    }
+
+----------------------------------------------------------------
+// 【解説】
+radial-gradient：円形に広がるグラデーションを作る機能
+circle at xx% xx%：光の中心の位置
+transparent xx%：中心から35%ほど広がった位置で透明にする
+
+----------------------------------------------------------------
+// .cardの以下の部分を変更
+
+    background: rgba(255, 255, 255, 0.38);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+----------------------------------------------------------------
+// 【解説】
+saturate(180%)：背後の色を鮮やかにする効果。ガラスらしさにつながる
