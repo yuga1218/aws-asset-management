@@ -1,1 +1,64 @@
+----------------------------------------------------------------
+// サマリーカードのスマホ対応
+
+    /* サマリーカード */
+    .summary {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .card {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 18px 20px;
+    }
+
+    .card h2 {
+        font-size: 15px;
+    }
+
+    .card .number {
+        font-size: 26px;
+    }
+
+----------------------------------------------------------------
+// スマホ表示の余白・文字サイズを整える
+
+    /* メインコンテンツ */
+    main {
+        margin: 16px auto;
+        padding: 12px;
+    }
+
+    /* ヘッダー */
+    header {
+        padding: 20px 16px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    header p {
+        font-size: 13px;
+    }
+
+    /* セクション見出し */
+    .asset-section > h2 {
+        font-size: 19px;
+        margin-bottom: 16px;
+    }
+
+    /* 検索エリア・追加エリア */
+    .search-area,
+    .asset-form {
+        padding: 16px;
+    }
+
+    /* 並び替えエリア */
+    .sort-area {
+        padding: 10px;
+    }
+
+----------------------------------------------------------------
 
