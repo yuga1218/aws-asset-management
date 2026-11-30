@@ -1,1 +1,469 @@
+----------------------------------------------------------------
+// statusを以下に変更
 
+/* ステータス共通 */
+    .status {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+    }
+
+    /* 利用中 */
+    .status-in-use {
+        color: #16834a;
+        background: rgba(46, 204, 113, 0.15);
+        border: 1px solid rgba(46, 204, 113, 0.25);
+    }
+
+    /* 未使用 */
+    .status-unused {
+        color: #64748b;
+        background: rgba(148, 163, 184, 0.16);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+----------------------------------------------------------------
+// 【解説】
+
+1. display:             ：inline-block	文字の周囲に背景や余白を付けられる
+2. border-radius: 20px	：角を丸くしてピル型にする
+3. letter-spacing	　　　 ：文字と文字の間隔を調整する
+
+----------------------------------------------------------------
+// statusを以下に変更 + JavaScriptを以下に変更
+
+// status
+    /* ステータス共通 */
+    .status {
+        font-weight: bold;
+    }
+
+    /* バッジ本体 */
+    .status-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+    }
+
+    /* 利用中 */
+    .status-in-use .status-badge {
+        color: #16834a;
+        background: rgba(46, 204, 113, 0.15);
+        border: 1px solid rgba(46, 204, 113, 0.25);
+    }
+
+    /* 未使用 */
+    .status-unused .status-badge {
+        color: #64748b;
+        background: rgba(148, 163, 184, 0.16);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+----------------------------------------------------------------
+// JavaScript
+
+    function updateStatusColor(cell) {
+        const statusText = cell.textContent.trim();
+
+        cell.classList.remove("status-in-use", "status-unused");
+        cell.classList.add("status");
+
+        const badge = document.createElement("span");
+        badge.className = "status-badge";
+        badge.textContent = statusText;
+
+        cell.replaceChildren(badge);
+
+        if (statusText === "利用中") {
+            cell.classList.add("status-in-use");
+        } else if (statusText === "未使用") {
+            cell.classList.add("status-unused");
+        }
+    }
+
+----------------------------------------------------------------
+// 【解説】
+
+以下の流れでバッジとセルの役割を分割
+1. cell.textContent で現在の文字（利用中）を取得する。
+2. document.createElement("span") で新しいspan要素を作る。
+3. spanに status-badge というクラスを付与する。
+4.cell.replaceChildren(badge) でtdの中身をspanに置き換える。
+
+----------------------------------------------------------------
+// 編集・削除ボタンにクラスをつける
+
+    const editButton = document.createElement("button");
+    editButton.textContent = "編集";
+    editButton.className = "btn-edit";
+// その他、見た目を変更したいボタン全てにクラスをつける
+
+----------------------------------------------------------------
+// CSSでデザインする
+
+    /* ボタン共通 */
+    button {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+    /* 編集ボタン */
+    .btn-edit {
+        color: #ffffff;
+        background: #4299e1;
+    }
+
+    /* 更新ボタン */
+    .btn-update {
+        color: #ffffff;
+        background: #38a169;
+    }
+
+    /* 削除ボタン */
+    .btn-delete {
+        color: #e53e3e;
+        background: rgba(229, 62, 62, 0.10);
+        border: 1px solid rgba(229, 62, 62, 0.20);
+    }
+
+    /* キャンセルボタン */
+    .btn-cancel {
+        color: #64748b;
+        background: rgba(148, 163, 184, 0.15);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    /* ホバー時の共通演出 */
+    button:hover {
+        transform: translateY(-2px);
+        filter: brightness(0.95);
+        box-shadow: 0 4px 12px rgba(40, 60, 90, 0.12);
+    }
+
+    button:active {
+        transform: translateY(0);
+    }
+
+----------------------------------------------------------------
+// 問題発生！！
+// 編集後、状態部分の表示が戻ってしまう不具合が発生
+// + 操作ボタンがデカすぎる問題が発生
+
+// 操作関係の以下の部分を修正
+    /* 操作ボタン共通 */
+    .btn-edit,
+    .btn-delete,
+    .btn-update,
+    .btn-cancel {
+        padding: 5px 10px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+    /* 操作ボタンのホバー */
+    .btn-edit:hover,
+    .btn-delete:hover,
+    .btn-update:hover,
+    .btn-cancel:hover {
+        transform: translateY(-1px);
+        filter: brightness(0.95);
+        box-shadow: 0 3px 8px rgba(40, 60, 90, 0.12);
+    }
+
+    /* クリック時 */
+    .btn-edit:active,
+    .btn-delete:active,
+    .btn-update:active,
+    .btn-cancel:active {
+        transform: translateY(0);
+    }
+
+// 編集時の、繰り返し処理（テーブル作成の処理）の直後に以下を挿入
+
+    updateStatusColor(row.cells[3]);
+
+----------------------------------------------------------------
+// 【解説】
+
+----------------------------------------------------------------
+// CSSに検索欄のUIを追加
+
+    /* 入力欄・プルダウン共通 */
+    input,
+    select {
+        padding: 9px 12px;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.65);
+        color: #263449;
+        font-size: 13px;
+        outline: none;
+        transition: all 0.25s ease;
+    }
+
+    /* フォーカス時 */
+    input:focus,
+    select:focus {
+        border-color: rgba(49, 130, 206, 0.7);
+        box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.12);
+        background: rgba(255, 255, 255, 0.9);
+    }
+
+    /* プレースホルダー */
+    input::placeholder {
+        color: #94a3b8;
+    }
+
+----------------------------------------------------------------
+// 【解説】
+focus：入力欄をクリックして入力できる状態になった時に適用されるCSS
+
+----------------------------------------------------------------
+// CSSを追加し、テーブルの見た目を改善する
+
+    /* テーブル全体 */
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: rgba(255, 255, 255, 0.55);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(40, 60, 90, 0.05);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* セル共通 */
+    th, td {
+        padding: 14px 12px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    /* 見出し */
+    th {
+        background: rgba(226, 232, 240, 0.45);
+        color: #475569;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    /* 最終行の境界線 */
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* 行にマウスを乗せたとき */
+    tbody tr:hover {
+        background: rgba(255, 255, 255, 0.55);
+    }
+
+----------------------------------------------------------------
+// CSSを追加し、備品追加欄の見た目を改善する
+
+    /* 備品追加フォーム */
+    #assetName,
+    #assetNumber {
+        width: 220px;
+        box-sizing: border-box;
+        padding: 11px 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    #assetName:focus,
+    #assetNumber:focus {
+        background: rgba(255, 255, 255, 0.85);
+        border-color: rgba(99, 150, 220, 0.7);
+        box-shadow: 0 0 0 3px rgba(99, 150, 220, 0.12);
+    }
+
+    #addAssetButton {
+        margin-top: 12px;
+        padding: 11px 22px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        background: rgba(70, 130, 210, 0.85);
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 4px 12px rgba(50, 90, 150, 0.15);
+        transition: all 0.25s ease;
+    }
+
+    #addAssetButton:hover {
+        background: rgba(50, 110, 195, 0.95);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(50, 90, 150, 0.2);
+    }
+
+----------------------------------------------------------------
+// HTML部分を以下に変更する
+
+    <!-- 備品検索エリア -->
+    <div class="search-area">
+        <label for="searchInput">備品検索:</label>
+        <input type="text" id="searchInput" placeholder="備品名・管理番号で検索">
+    </div>
+
+    <!-- 備品追加エリア -->
+    <div class="asset-form">
+        <div class="form-field">
+            <label for="assetName">備品名:</label>
+            <input type="text" id="assetName" placeholder="例:ノートPC">
+        </div>
+
+        <div class="form-field">
+            <label for="assetNumber">管理番号:</label>
+            <input type="text" id="assetNumber" placeholder="例:PC-002">
+        </div>
+
+        <button id="addAssetButton">備品を追加</button>
+    </div>
+
+----------------------------------------------------------------
+// 【解説】
+search-area：検索欄全体
+asset-form：備品追加フォーム全体
+form-field：各入力欄のまとまり
+
+----------------------------------------------------------------
+// CSS部分に以下を追加する
+
+    /* 検索エリア */
+    .search-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 20px;
+        margin: 16px 0;
+        background: rgba(255, 255, 255, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        border-radius: 16px;
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        box-shadow: 0 8px 24px rgba(40, 60, 90, 0.05);
+    }
+
+    /* 備品追加エリア */
+    .asset-form {
+        display: flex;
+        align-items: flex-end;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 22px 20px;
+        margin: 16px 0 24px;
+        background: rgba(255, 255, 255, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        border-radius: 16px;
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        box-shadow: 0 8px 24px rgba(40, 60, 90, 0.05);
+    }
+
+    /* 入力項目 */
+    .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-field label {
+        font-size: 13px;
+        font-weight: bold;
+        color: #475569;
+    }
+
+----------------------------------------------------------------
+// CSS部分に以下を追加する
+
+    /* 並び替えエリア */
+    .sort-area {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        margin: 8px 0 12px;
+        padding: 10px 14px;
+        background: rgba(255, 255, 255, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        border-radius: 12px;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+
+    .sort-area label {
+        font-size: 13px;
+        font-weight: bold;
+        color: #475569;
+    }
+
+    .sort-area select {
+        min-width: 110px;
+    }
+
+----------------------------------------------------------------
+// 【解説】
+justify-content: flex-end：並び替え欄を右側に配置
+gap: 10px：ラベルとプルダウンの間隔
+margin：テーブルとの距離を調整
+backdrop-filter：背景をぼかしてガラス感を演出
+
+----------------------------------------------------------------
+// CSSのtable, th,td, th, tbody tr:hoverを以下に変更
+
+    /* テーブル全体 */
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: rgba(255, 255, 255, 0.42);
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow:
+            0 8px 24px rgba(40, 60, 90, 0.06),
+            inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px) saturate(170%);
+        -webkit-backdrop-filter: blur(20px) saturate(170%);
+    }
+
+    /* テーブルヘッダー */
+    th {
+        background: rgba(210, 225, 245, 0.55);
+        color: #40536b;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    /* 行にマウスを乗せたとき */
+    tbody tr {
+        transition: background 0.25s ease;
+    }
+
+    tbody tr:hover {
+        background: rgba(255, 255, 255, 0.7);
+    }
