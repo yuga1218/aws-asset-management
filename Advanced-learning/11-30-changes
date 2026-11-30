@@ -467,3 +467,92 @@ backdrop-filter：背景をぼかしてガラス感を演出
     tbody tr:hover {
         background: rgba(255, 255, 255, 0.7);
     }
+
+----------------------------------------------------------------
+// 操作ボタンのCSSを以下に変更
+
+    /* 操作ボタン共通 */
+    .btn-edit,
+    .btn-delete,
+    .btn-update,
+    .btn-cancel {
+        padding: 6px 12px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        white-space: nowrap;
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(12px) saturate(160%);
+        -webkit-backdrop-filter: blur(12px) saturate(160%);
+        box-shadow:
+            0 3px 8px rgba(40, 60, 90, 0.10),
+            inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        transition: all 0.25s ease;
+    }
+
+    /* 編集ボタン */
+    .btn-edit {
+        color: #ffffff;
+        background: linear-gradient(
+            135deg,
+            rgba(75, 145, 225, 0.95),
+            rgba(45, 105, 190, 0.85)
+        );
+    }
+
+    /* 更新ボタン */
+    .btn-update {
+        color: #ffffff;
+        background: linear-gradient(
+            135deg,
+            rgba(55, 175, 125, 0.95),
+            rgba(25, 135, 90, 0.85)
+        );
+    }
+
+    /* 削除ボタン */
+    .btn-delete {
+        color: #c53030;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 225, 225, 0.85),
+            rgba(250, 195, 195, 0.65)
+        );
+        border: 1px solid rgba(220, 90, 90, 0.3);
+    }
+
+    /* キャンセルボタン */
+    .btn-cancel {
+        color: #475569;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.85),
+            rgba(210, 220, 235, 0.65)
+        );
+    }
+
+    /* 操作ボタンのホバー */
+    .btn-edit:hover,
+    .btn-delete:hover,
+    .btn-update:hover,
+    .btn-cancel:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.08);
+        box-shadow:
+            0 6px 14px rgba(40, 60, 90, 0.16),
+            inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    /* クリック時 */
+    .btn-edit:active,
+    .btn-delete:active,
+    .btn-update:active,
+    .btn-cancel:active {
+        transform: translateY(0);
+        box-shadow:
+            0 2px 4px rgba(40, 60, 90, 0.12),
+            inset 0 1px 2px rgba(40, 60, 90, 0.08);
+    }
+
+----------------------------------------------------------------
